@@ -371,3 +371,6 @@ Opensource Contributor tinkering with ai...
 ### [Slidev](https://github.com/slidevjs/slidev) ![stars](https://badgen.net/github/stars/slidevjs/slidev?color=yellow&label=stars)
 - Fixed [#2714](https://github.com/slidevjs/slidev/pull/2714): custom directives registered in `setup/main.ts` failed with "Failed to resolve directive" on a cold dev-server start until the setup file was resaved, because Vite 8 no longer substituted `__DEV__` and `__SLIDEV_*` flags in `.ts`/`.js` client modules and router creation threw before the setup ran; the `slidev:flags` plugin now replaces them in dev, with unit tests.
 
+### [rea](https://github.com/morluto/rea) ![stars](https://badgen.net/github/stars/morluto/rea?color=yellow&label=stars)
+- Fixed [#15102](https://github.com/morluto/rea/pull/15102): `rea doctor` and `rea uninstall --project` ignored an Amp workspace `.amp/settings.json` MCP entry and reported the user-level one, because REA only read `~/.config/amp/settings.json`; the nearest workspace file now wins, with a regression test for the reader and project uninstall.
+
