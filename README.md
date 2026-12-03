@@ -374,3 +374,6 @@ Opensource Contributor tinkering with ai...
 ### [rea](https://github.com/morluto/rea) ![stars](https://badgen.net/github/stars/morluto/rea?color=yellow&label=stars)
 - Fixed [#15102](https://github.com/morluto/rea/pull/15102): `rea doctor` and `rea uninstall --project` ignored an Amp workspace `.amp/settings.json` MCP entry and reported the user-level one, because REA only read `~/.config/amp/settings.json`; the nearest workspace file now wins, with a regression test for the reader and project uninstall.
 
+### [OpenCV](https://github.com/opencv/opencv) ![stars](https://badgen.net/github/stars/opencv/opencv?color=yellow&label=stars)
+- Fixed [#31292](https://github.com/opencv/opencv/pull/31292): `cv::parallel_for_` (e.g. via `cv::cvtColor`) crashed with a null-pointer dereference in `ENABLE_INSTRUMENTATION` builds when called from a new thread, because `pCurrentNode` is `NULL` there and `finalize()` and the `CV_INSTRUMENT_FUN_*_META` error branches dereferenced it; they now check for null, with regression tests.
+
