@@ -379,3 +379,18 @@ Opensource Contributor tinkering with ai...
 ### [OpenCV](https://github.com/opencv/opencv) ![stars](https://badgen.net/github/stars/opencv/opencv?color=yellow&label=stars)
 - Fixed [#31292](https://github.com/opencv/opencv/pull/31292): `cv::parallel_for_` (e.g. via `cv::cvtColor`) crashed with a null-pointer dereference in `ENABLE_INSTRUMENTATION` builds when called from a new thread, because `pCurrentNode` is `NULL` there and `finalize()` and the `CV_INSTRUMENT_FUN_*_META` error branches dereferenced it; they now check for null, with regression tests.
 
+### [gbrain](https://github.com/garrytan/gbrain) ![stars](https://badgen.net/github/stars/garrytan/gbrain?color=yellow&label=stars)
+- Fixed [#11126](https://github.com/garrytan/gbrain/pull/11126): `gbrain doctor` said `ok` even after today's model-picker spend hit the daily cap; it now warns once the cap is reached. Carried into merged [#11130](https://github.com/garrytan/gbrain/pull/11130).
+
+### [voicebox](https://github.com/jamiepine/voicebox) ![stars](https://badgen.net/github/stars/jamiepine/voicebox?color=yellow&label=stars)
+- Fixed [#1417](https://github.com/jamiepine/voicebox/pull/1417): OmniVoice lost its RoPE settings on transformers 4.57.x, degrading voice cloning on longer audio; landed on `main` as [4610bf4](https://github.com/jamiepine/voicebox/commit/4610bf4d36e5cfdc655358b238fc4bb51dfe549e).
+
+### [3x-ui](https://github.com/MHSanaei/3x-ui) ![stars](https://badgen.net/github/stars/MHSanaei/3x-ui?color=yellow&label=stars)
+- Fixed [#7414](https://github.com/MHSanaei/3x-ui/pull/7414): depleting a client on a node restarted Xray twice, once from the master and once from the node; restarts are now coalesced. Carried into merged [#7428](https://github.com/MHSanaei/3x-ui/pull/7428).
+
+### [opencodex](https://github.com/lidge-jun/opencodex) ![stars](https://badgen.net/github/stars/lidge-jun/opencodex?color=yellow&label=stars)
+- Fixed [#9376](https://github.com/lidge-jun/opencodex/pull/9376): `ocx resolve` failed Windows cold starts with `liveness_unknown`; it now uses the same loopback check as `ocx start` and suggests a recovery step. Carried into merged [#9400](https://github.com/lidge-jun/opencodex/pull/9400).
+
+### [Unsloth](https://github.com/unslothai/unsloth) ![stars](https://badgen.net/github/stars/unslothai/unsloth?color=yellow&label=stars)
+- Fixed [#20433](https://github.com/unslothai/unsloth/pull/20433): Studio's composer preview showed LaTeX as raw text; it now renders math the same way assistant replies do.
+
