@@ -378,6 +378,7 @@ Opensource Contributor tinkering with ai...
 
 ### [OpenCV](https://github.com/opencv/opencv) ![stars](https://badgen.net/github/stars/opencv/opencv?color=yellow&label=stars)
 - Fixed [#31292](https://github.com/opencv/opencv/pull/31292): `cv::parallel_for_` (e.g. via `cv::cvtColor`) crashed with a null-pointer dereference in `ENABLE_INSTRUMENTATION` builds when called from a new thread, because `pCurrentNode` is `NULL` there and `finalize()` and the `CV_INSTRUMENT_FUN_*_META` error branches dereferenced it; they now check for null, with regression tests.
+- Fixed [#31293](https://github.com/opencv/opencv/pull/31293): parallel `connectedComponents` crashed on images larger than `INT_MAX` pixels because a label index overflowed `int32`; it now uses 64-bit math.
 
 ### [gbrain](https://github.com/garrytan/gbrain) ![stars](https://badgen.net/github/stars/garrytan/gbrain?color=yellow&label=stars)
 - Fixed [#11126](https://github.com/garrytan/gbrain/pull/11126): `gbrain doctor` said `ok` even after today's model-picker spend hit the daily cap; it now warns once the cap is reached. Carried into merged [#11130](https://github.com/garrytan/gbrain/pull/11130).
@@ -393,4 +394,7 @@ Opensource Contributor tinkering with ai...
 
 ### [Unsloth](https://github.com/unslothai/unsloth) ![stars](https://badgen.net/github/stars/unslothai/unsloth?color=yellow&label=stars)
 - Fixed [#20433](https://github.com/unslothai/unsloth/pull/20433): Studio's composer preview showed LaTeX as raw text; it now renders math the same way assistant replies do.
+
+### [multica](https://github.com/multica-ai/multica) ![stars](https://badgen.net/github/stars/multica-ai/multica?color=yellow&label=stars)
+- Fixed [#12131](https://github.com/multica-ai/multica/pull/12131): worktree tasks waiting behind a running `in_place` task on the same folder failed after 5 minutes with a prepare timeout; they now wait outside that timeout and free their slot while waiting.
 
