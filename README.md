@@ -59,6 +59,7 @@ Opensource Contributor tinkering with ai...
 
 ### [Unsloth](https://github.com/unslothai/unsloth) ![stars](https://badgen.net/github/stars/unslothai/unsloth?color=yellow&label=stars)
 - [#20433](https://github.com/unslothai/unsloth/pull/20433): Studio's composer preview now renders LaTeX math like assistant replies.
+- Fixed [#20434](https://github.com/unslothai/unsloth/pull/20434): pressing the amber `Update` tag on an outdated GGUF quant in the Studio model picker's Discover tab loaded the old model instead of updating it, because `updateFor` required `row.gguf`, which Discover rows do not have; Discover GGUF quants now open the "Update cached model?" confirm and get an Update menu.
 
 ### [Last30Days Skill](https://github.com/mvanhorn/last30days-skill) ![stars](https://badgen.net/github/stars/mvanhorn/last30days-skill?color=yellow&label=stars)
 - [#1009](https://github.com/mvanhorn/last30days-skill/pull/1009): YouTube search falls back to ScrapeCreators when results are thin and marks degraded lanes partial; shipped in [#1248](https://github.com/mvanhorn/last30days-skill/pull/1248).
