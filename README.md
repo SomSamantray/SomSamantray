@@ -399,3 +399,6 @@ Opensource Contributor tinkering with ai...
 - [#123](https://github.com/cactus-compute/needle/pull/123): Numbers with thousands separators (e.g. `$1,200.00`) are no longer rejected as fabricated.
 - [#124](https://github.com/cactus-compute/needle/pull/124): Added regression tests and docs for the acceptance suites' pass/fail scoring rule.
 
+### [MapLibre GL JS](https://github.com/maplibre/maplibre-gl-js) ![stars](https://badgen.net/github/stars/maplibre/maplibre-gl-js?color=yellow&label=stars)
+- Fixed [#8422](https://github.com/maplibre/maplibre-gl-js/pull/8422): a zoom-driven `line-pattern` drew as a thin unpatterned line at fractional zooms just above a stop (e.g. `13.1`), because `drawLine` bound sprites only when both crossfade names were in the tile atlas built at its integer zoom; it now reuses `updatePatternPositionsInProgram` as `drawFill` does, with unit and render regression tests.
+
