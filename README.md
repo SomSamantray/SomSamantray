@@ -380,6 +380,7 @@ Opensource Contributor tinkering with ai...
 
 ### [filament](https://github.com/galaxy-io/filament) ![stars](https://badgen.net/github/stars/galaxy-io/filament?color=yellow&label=stars)
 - [#595](https://github.com/galaxy-io/filament/pull/595): Failed facts are no longer dropped on retry, because they're marked seen only after apply.
+- Fixed [#837](https://github.com/galaxy-io/filament/pull/837): a run paused, resumed or canceled through `SignalRun` could be silently reverted to its old status after the call reported success, because the direct status write raced with the tracker saving a run it had loaded earlier; the signals are now published as command facts that the tracker folds in stream order with every other fact.
 
 ### [vutuv](https://github.com/wintermeyer/vutuv) ![stars](https://badgen.net/github/stars/wintermeyer/vutuv?color=yellow&label=stars)
 - [#2366](https://github.com/wintermeyer/vutuv/pull/2366): Posts referencing the same photo twice now publish instead of erroring.
@@ -401,4 +402,7 @@ Opensource Contributor tinkering with ai...
 
 ### [MapLibre GL JS](https://github.com/maplibre/maplibre-gl-js) ![stars](https://badgen.net/github/stars/maplibre/maplibre-gl-js?color=yellow&label=stars)
 - Fixed [#8422](https://github.com/maplibre/maplibre-gl-js/pull/8422): a zoom-driven `line-pattern` drew as a thin unpatterned line at fractional zooms just above a stop (e.g. `13.1`), because `drawLine` bound sprites only when both crossfade names were in the tile atlas built at its integer zoom; it now reuses `updatePatternPositionsInProgram` as `drawFill` does, with unit and render regression tests.
+
+### [sshuttle](https://github.com/sshuttle/sshuttle) ![stars](https://badgen.net/github/stars/sshuttle/sshuttle?color=yellow&label=stars)
+- Fixed [#1366](https://github.com/sshuttle/sshuttle/pull/1366): a short hostname seeded via `--seed-hosts` or `/etc/hosts` could end up pointing at the wrong IP, or flip between IPs across poll cycles, because `hostwatch.found_host()` let every derived FQDN short-name alias overwrite it; it now tracks the source of each entry so exact hostnames and the first FQDN to claim an alias keep it, with regression tests.
 
