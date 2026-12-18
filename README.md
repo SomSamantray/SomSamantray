@@ -406,3 +406,9 @@ Opensource Contributor tinkering with ai...
 ### [sshuttle](https://github.com/sshuttle/sshuttle) ![stars](https://badgen.net/github/stars/sshuttle/sshuttle?color=yellow&label=stars)
 - Fixed [#1366](https://github.com/sshuttle/sshuttle/pull/1366): a short hostname seeded via `--seed-hosts` or `/etc/hosts` could end up pointing at the wrong IP, or flip between IPs across poll cycles, because `hostwatch.found_host()` let every derived FQDN short-name alias overwrite it; it now tracks the source of each entry so exact hostnames and the first FQDN to claim an alias keep it, with regression tests.
 
+### [Camelot](https://github.com/camelot-dev/camelot) ![stars](https://badgen.net/github/stars/camelot-dev/camelot?color=yellow&label=stars)
+- Fixed [#919](https://github.com/camelot-dev/camelot/pull/919): `Table.accuracy` could go negative even though it is documented as `[0, 100]`, because a textline matching no column passed `c_idx = -1` into `calculate_assignment_error()`, which indexed the rightmost column and returned errors far above `1.0`; unmatched text now counts as an error of `1.0`, errors and `compute_accuracy()` are clamped, with regression tests.
+
+### [Sockethub](https://github.com/sockethub/sockethub) ![stars](https://badgen.net/github/stars/sockethub/sockethub?color=yellow&label=stars)
+- Fixed [#1457](https://github.com/sockethub/sockethub/pull/1457): the service descriptor validation used when code generation is unavailable accepted malformed `webpush` members and arrays where objects are required, because `isServiceDescriptorShape` never checked them; it now requires a plain-object `webpush` with a non-empty `publicKey` and boolean `scheduling`, with a parity test against the Ajv schema.
+
