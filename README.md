@@ -412,3 +412,6 @@ Opensource Contributor tinkering with ai...
 ### [Sockethub](https://github.com/sockethub/sockethub) ![stars](https://badgen.net/github/stars/sockethub/sockethub?color=yellow&label=stars)
 - Fixed [#1457](https://github.com/sockethub/sockethub/pull/1457): the service descriptor validation used when code generation is unavailable accepted malformed `webpush` members and arrays where objects are required, because `isServiceDescriptorShape` never checked them; it now requires a plain-object `webpush` with a non-empty `publicKey` and boolean `scheduling`, with a parity test against the Ajv schema.
 
+### [job-ops](https://github.com/DaKheera47/job-ops) ![stars](https://badgen.net/github/stars/DaKheera47/job-ops?color=yellow&label=stars)
+- Fixed [#833](https://github.com/DaKheera47/job-ops/pull/833): clicking a Hiring Cafe job or Apply link in JobOps went to `/applyclick/...` on the JobOps host, because relative `apply_url` paths were stored verbatim; they are now resolved against `https://hiringcafe.com/` (non-HTTP(S) schemes rejected, deduplication uses the resolved URL), with regression tests.
+
